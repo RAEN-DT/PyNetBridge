@@ -22,6 +22,10 @@ SUPPORTED_PRODUCTS = {
     # AVEVA Unified Engineering (E3D Design): PyNET loads in-process as a .NET add-in of the
     # Design module, so the IPC pipe belongs to des.exe.
     "des.exe":     "AVEVA UE",
+    # AVEVA Administration: the same add-in runs in its two modules, Admin (users, databases,
+    # permissions) and Lexicon (element types and properties). Each one is its own process.
+    "adm.exe":     "AVEVA Admin",
+    "lex.exe":     "AVEVA Lexicon",
     # Autodesk Robot Structural Analysis: PyNET loads in-process as a COM add-in (IRobotAddIn),
     # so the IPC pipe belongs to robot.exe. One add-in per Robot version (2025-2027).
     "robot.exe":   "Robot",
