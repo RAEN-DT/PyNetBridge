@@ -18,7 +18,7 @@
 
 It connects Natural Language → Python → desktop BIM tools (Navisworks, Revit, AutoCAD, Rhino, Tekla Structures, RIB Presto, AVEVA UE, Robot Structural Analysis), enabling AI to generate, execute, and refine BIM workflows autonomously.
 
-Available integrations include **Navisworks Manage**, **Revit**, **Civil 3D**, **Rhino**, **Tekla Structures** (2023–2026), **RIB Presto** (budgets, COM API), **AVEVA UE** (E3D Design .NET API) and **Robot Structural Analysis** (2025–2027, RobotOM COM API).
+Available integrations include **Navisworks Manage**, **Revit**, **Civil 3D**, **Rhino**, **Tekla Structures** (2023–2026), **RIB Presto** (budgets, COM API), **AVEVA UE** (E3D Design .NET API: Model, Draw and Paragon), **AVEVA Administration** (Admin and Lexicon modules) and **Robot Structural Analysis** (2025–2027, RobotOM COM API).
 
 This bridge acts as the connective tissue between AI logic and the desktop APIs of those hosts, allowing for dynamic UI creation, script execution, and BIM process automation using natural language.
 
@@ -293,7 +293,7 @@ Only these .NET references are permitted via `clr.AddReference`:
 - **Rhino:** `RhinoCommon`, `Rhino.UI`, `Eto`
 - **Tekla Structures:** `Tekla.Structures`, `.Model`, `.Drawing`, `.Datatype`, `.Dialog`, `.Catalogs`, `.Plugins`
 - **RIB Presto:** none needed — scripts drive Presto through the `__presto__` scope variable (COM)
-- **AVEVA UE (E3D Design):** `Aveva.Core.Database`, `.Geometry`, `.Utilities`, `Aveva.ApplicationFramework`, `.Presentation`, `PMLNet`
+- **AVEVA UE (Model, Draw, Paragon), Admin and Lexicon:** `Aveva.Core.Database`, `.Geometry`, `.Utilities`, `Aveva.ApplicationFramework`, `.Presentation`, `PMLNet`
 - **Robot Structural Analysis:** `Interop.RobotOM` (imported as `from RobotOM import ...`; scripts cast the `__robot__` scope variable to `IRobotApplication`)
 - **PyNet plugins:** `Raen.Core.Pynet.*`, `Raen.{Product}.Pynet.*` (any version — e.g. `Raen.Core.Pynet.Resources`, `Raen.Navisworks.Pynet.2024`, `Raen.Civil3D.Pynet.2026`, `Raen.Rhino.Pynet.8`, `Raen.Tekla.Pynet.2026`, `Raen.Presto.Pynet`, `Raen.Aveva.Pynet.*`, `Raen.Robot.Pynet.2027`)
 
