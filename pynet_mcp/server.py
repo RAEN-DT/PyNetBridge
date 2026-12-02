@@ -32,6 +32,9 @@ SUPPORTED_PRODUCTS = {
     # Autodesk Robot Structural Analysis: PyNET loads in-process as a COM add-in (IRobotAddIn),
     # so the IPC pipe belongs to robot.exe. One add-in per Robot version (2025-2027).
     "robot.exe":   "Robot",
+    # BEXEL Manager: PyNET loads in-process as an add-in (IExternalApplication, .bxa manifest),
+    # so the IPC pipe belongs to BexelManager.exe. One add-in for Bexel Manager 24-26.
+    "bexelmanager.exe": "Bexel Manager",
     # Tekla has no in-process add-ins: PyNET runs in its own exe (one per Tekla instance) that
     # connects to TeklaStructures.exe, so the IPC pipe belongs to that exe, not to Tekla.
     # See _resolve_tekla_for_pynet for how the bound Tekla is found.
@@ -89,6 +92,11 @@ ALLOWED_REFERENCES = {
     # Autodesk Robot Structural Analysis: RobotOM is COM, exposed to .NET by its interop assembly.
     # Its namespace is "RobotOM", not "Interop", so that root is added to ALLOWED_CLR_ROOTS below.
     "Interop.RobotOM",
+    # BEXEL Manager API (also puts "Bexel" in ALLOWED_CLR_ROOTS, so `from Bexel.Api import ...`
+    # passes: the assembly is Bexel.API, the namespace Bexel.Api)
+    "Bexel.API",
+    # BEXEL Manager: the add-in has no version suffix (AssemblyName Raen.Bexel.Pynet), as Presto.
+    "Raen.Bexel.Pynet",
     # RIB Presto: the host exe has no version suffix (AssemblyName Raen.Presto.Pynet), so
     # the "Raen.Presto.Pynet." prefix below never matches its exact name. Listed here too.
     "Raen.Presto.Pynet",
@@ -104,6 +112,7 @@ ALLOWED_REFERENCE_PREFIXES = (
     "Raen.Presto.Pynet.",
     "Raen.Aveva.Pynet.",
     "Raen.Robot.Pynet.",
+    "Raen.Bexel.Pynet.",
 )
 
 ALLOWED_PYTHON_IMPORTS = {
@@ -445,7 +454,7 @@ def _resolve_tekla_for_pynet(pynet_pid: int, pynet_exe_name: str) -> tuple[int, 
 
 @mcp.tool(annotations={"title": "List Active Instances", "readOnlyHint": True})
 def list_active_instances() -> str:
-    """Scans the system for running host processes (Autodesk, Rhino, AVEVA UE, PyNET for Tekla/Presto) with an active PyNet IPC pipe.
+    """Scans the system for running host processes (Autodesk, Rhino, AVEVA UE, BEXEL Manager, PyNET for Tekla/Presto) with an active PyNet IPC pipe.
 
     Each PyNET for Tekla is bound to exactly one Tekla Structures instance (same or different
     version). Tekla entries carry that binding in brackets: `[Tekla PID <pid>, window: "<title>"]`
