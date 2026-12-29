@@ -290,7 +290,7 @@ Only these .NET references are permitted via `clr.AddReference`:
 - **Navisworks:** `Autodesk.Navisworks.Api`, `.ComApi`, `.Interop.ComApi`, `.Clash`
 - **Revit:** `RevitAPI`, `RevitAPIUI`
 - **AutoCAD / Civil 3D / Map 3D:** `AcMgd`, `AcCoreMgd`, `AcDbMgd`, `AecBaseMgd`, `AecPropDataMgd`, `AeccDbMgd`, `ManagedMapApi`
-- **Rhino:** `RhinoCommon`, `Rhino.UI`, `Eto`
+- **Rhino:** `RhinoCommon`, `Rhino.UI`, `Eto`, `Grasshopper`
 - **Tekla Structures:** `Tekla.Structures`, `.Model`, `.Drawing`, `.Datatype`, `.Dialog`, `.Catalogs`, `.Plugins`
 - **RIB Presto:** none needed — scripts drive Presto through the `__presto__` scope variable (COM)
 - **AVEVA UE (Model, Draw, Paragon), Admin and Lexicon:** `Aveva.Core.Database`, `.Geometry`, `.Utilities`, `Aveva.ApplicationFramework`, `.Presentation`, `PMLNet`
