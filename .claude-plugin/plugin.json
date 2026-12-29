@@ -1,0 +1,33 @@
+{
+  "name": "pynet-bridge",
+  "displayName": "PyNet Platform Bridge",
+  "version": "1.15.0",
+  "description": "Connects Claude with desktop BIM tools (Navisworks, Revit, Civil 3D, Rhino, Tekla Structures, RIB Presto, AVEVA UE, Robot Structural Analysis, BEXEL Manager) through the PyNet plugin, to query models and run validated Python scripts inside them. Windows only.",
+  "author": {
+    "name": "RAEN Digital Tools",
+    "email": "info@raendt.com",
+    "url": "https://github.com/RAEN-DT"
+  },
+  "homepage": "https://github.com/RAEN-DT/PyNetBridge",
+  "repository": "https://github.com/RAEN-DT/PyNetBridge",
+  "license": "MIT",
+  "keywords": [
+    "bim",
+    "revit",
+    "navisworks",
+    "civil3d",
+    "rhino",
+    "tekla",
+    "aveva",
+    "pynet"
+  ],
+  "icon": "./Assets/icon-512.png",
+  "documentationUrl": "https://github.com/RAEN-DT/PyNetBridge#readme",
+  "supportUrl": "https://github.com/RAEN-DT/PyNetBridge/issues",
+  "privacyPolicyUrl": "https://privacy.raendt.com/",
+  "network": {
+    "hosts": [
+      "127.0.0.1"
+    ]
+  }
+}

@@ -29,12 +29,13 @@
 </head>
 <body>
   <h1>PyNet Platform Bridge — Privacy Policy</h1>
-  <p class="updated">Last updated: June 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <p>
     <strong>PyNet Platform Bridge</strong> ("the extension") is an MCP server developed by
-    RAEN Digital Tools that connects AI models with Autodesk desktop applications
-    (Navisworks, Revit, Civil 3D) on your local machine. This policy explains how the
+    RAEN Digital Tools that connects AI models with desktop BIM applications
+    (Navisworks, Revit, Civil 3D, Rhino, Tekla Structures, RIB Presto, AVEVA UE, Robot Structural
+    Analysis, BEXEL Manager) on your local machine. This policy explains how the
     extension handles data.
   </p>
 
@@ -47,9 +48,10 @@
 
   <h2>2. Local-only processing</h2>
   <p>
-    All communication between the MCP server and the PyNet plugin running inside your Autodesk
-    application happens locally on your computer. No network sockets and no remote endpoints are
-    involved. Your scripts, model contents, and command results never leave your machine through
+    All communication between the MCP server and the PyNet plugin running inside your host
+    application happens locally on your computer, through Windows named pipes. The only network
+    connection the extension opens is to the PyNet BIM Viewer for VS Code on the loopback address
+    127.0.0.1, which never leaves your computer. No remote endpoints are involved. Your scripts, model contents, and command results never leave your machine through
     the extension.
   </p>
 

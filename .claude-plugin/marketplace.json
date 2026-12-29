@@ -1,0 +1,15 @@
+{
+  "name": "raen-dt",
+  "description": "Plugins from RAEN Digital Tools for the PyNet Platform.",
+  "owner": {
+    "name": "RAEN Digital Tools",
+    "email": "info@raendt.com"
+  },
+  "plugins": [
+    {
+      "name": "pynet-bridge",
+      "source": "./",
+      "description": "Connects Claude with desktop BIM tools (Navisworks, Revit, Civil 3D, Rhino, Tekla Structures, RIB Presto, AVEVA UE, Robot Structural Analysis, BEXEL Manager) through the PyNet plugin, to query models and run validated Python scripts inside them. Windows only."
+    }
+  ]
+}
