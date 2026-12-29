@@ -73,6 +73,8 @@ ALLOWED_REFERENCES = {
     "RhinoCommon",
     "Rhino.UI",        # also puts "Rhino" in ALLOWED_CLR_ROOTS, so `import Rhino` passes
     "Eto",
+    # Grasshopper 1, which runs inside Rhino (also lets `import Grasshopper` pass)
+    "Grasshopper",
     # Tekla Structures Open API (also puts "Tekla" in ALLOWED_CLR_ROOTS, so `import Tekla` passes)
     "Tekla.Structures",
     "Tekla.Structures.Model",
