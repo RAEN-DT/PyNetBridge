@@ -36,3 +36,7 @@ pynet-bridge = "pynet_mcp.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["pynet_mcp"]
+# The Claude plugin runs the bridge from this source tree (server.py), so uv
+# only installs the dependencies. uv build still builds the wheel for PyPI.
+[tool.uv]
+package = false

@@ -113,13 +113,35 @@ This installs:
 ### Prerequisites
 * **PyNet Platform** plugin installed in Navisworks/Revit.
 * Python 3.10 or higher → [python.org](https://www.python.org/downloads/) — **Python 3.14 is supported.**
-* **uv** → [docs.astral.sh/uv](https://docs.astral.sh/uv/) — **required.** The Claude Desktop extension (`.mcpb`) launches the server with `uvx pynet-mcp-bridge`, so `uv` must be installed and on your `PATH`. Install it with `winget install astral-sh.uv`. Without `uv`, the extension will fail to start.
+* **uv** → [docs.astral.sh/uv](https://docs.astral.sh/uv/) — **required.** Both the installer and the Claude plugin launch the server with `uv`, so it must be installed and on your `PATH`. Install it with `winget install astral-sh.uv`.
 * **Git** → [git-scm.com](https://git-scm.com/downloads) — required for VS Code extensions (Claude Code, Cline, Roo Code) to function correctly.
 * For Cline / Roo Code: **VS Code** → [code.visualstudio.com](https://code.visualstudio.com/)
 
 ---
 
-### 🔧 Option B — Manual installation
+### 🧩 Option B — Claude plugin
+
+The repository is also a Claude plugin (`pynet-bridge`). Install it in Claude Code with:
+
+```
+/plugin install pynet-bridge --marketplace RAEN-DT/PyNetBridge
+```
+
+The plugin starts the bridge from this repository's source with:
+
+```
+uv run --frozen --isolated --no-dev --no-build --no-config --no-python-downloads server.py
+```
+
+`uv` installs only the dependencies pinned in `uv.lock` (`mcp` and `psutil`). The plugin needs `uv` on your `PATH` and the PyNet plugin installed in your host application.
+
+What the bridge does on your machine:
+* **Runs** a local MCP server over stdio. It starts no other programs.
+* **Talks** to the PyNet plugin of each running host application through a local Windows named pipe (`\\.\pipe\tool_runner_<pid>`), and to the PyNet BIM Viewer for VS Code over `http://127.0.0.1` (loopback only).
+* **Reads** the running process list (to find host applications) and the PyNet guides file in `%LOCALAPPDATA%`.
+* **Sends** nothing to RAEN Digital Tools or any third party, and fetches nothing from the internet.
+
+### 🔧 Option C — Manual installation
 
 **1. Install the package:**
 
@@ -324,7 +346,8 @@ Some modules are allowed at the submodule level only, preventing access to dange
 ## 📂 Project Structure
 
 * **pynet_mcp/**: Core MCP server logic (FastMCP).
-* **pyproject.toml**: Package configuration and dependency management.
+* **pyproject.toml** / **uv.lock**: Package configuration and pinned dependencies.
+* **.claude-plugin/plugin.json**, **.mcp.json**, **server.py**: Claude plugin manifest, MCP server declaration and entry point.
 
 ---
 
@@ -369,7 +392,7 @@ Natural Language → AI → Python Script → PyNet → Host application → BIM
 PyNet Bridge runs **entirely on your local machine**. It does **not** collect, store, or transmit any personal data, telemetry, or analytics.
 
 * **No data collection:** The server does not send any information to RAEN Digital Tools or any third party.
-* **Local-only communication:** All communication between the MCP server and the PyNet plugin running inside Autodesk stays on your machine. No network sockets, no remote endpoints — nothing leaves your computer.
+* **Local-only communication:** The MCP server talks to the PyNet plugin inside each host application through local Windows named pipes, and to the PyNet BIM Viewer only over the loopback address `127.0.0.1`. There are no remote endpoints — nothing leaves your computer.
 * **Your scripts and model data** stay on your machine and are only processed by the AI client you have connected.
 
 Full privacy policy: **https://privacy.raendt.com/**

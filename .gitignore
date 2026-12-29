@@ -12,6 +12,8 @@
 *.env
 *.exe
 *.lock
+# The Claude plugin launches the bridge with uv run --frozen, so the lockfile must be committed.
+!uv.lock
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -426,6 +428,3 @@ FodyWeavers.xsd
 dist/
 *.egg-info/
 
-# MCPB bundle (submission artifact) and bundled deps
-*.mcpb
-lib/
