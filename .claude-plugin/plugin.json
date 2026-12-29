@@ -21,7 +21,7 @@
     "aveva",
     "pynet"
   ],
-  "icon": "./Assets/icon-512.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/RAEN-DT/PyNetBridge#readme",
   "supportUrl": "https://github.com/RAEN-DT/PyNetBridge/issues",
   "privacyPolicyUrl": "https://privacy.raendt.com/",
